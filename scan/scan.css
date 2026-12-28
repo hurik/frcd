@@ -1,0 +1,298 @@
+/* Header: one more button has to fit in, also on small phones. The logo gets smaller if there is not enough space */
+header {
+  z-index: 5; /* above the switches, but below the camera */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header > a {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+header > a img {
+  object-fit: contain;
+  object-position: left;
+}
+
+#header-right {
+  flex: none;
+}
+
+#hand-info {
+  font-size: clamp(1.5rem, 8.5vw, 2.4rem);
+  margin: 0 0.6rem;
+  white-space: nowrap;
+}
+
+/* Settings: the logo and the names of the expansion are too wide for small phones */
+#settings label {
+  overflow-wrap: anywhere;
+}
+
+#settings > img {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Discard area: a long button text must not squeeze the first card */
+#discard-header {
+  height: auto;
+  min-height: 2.5rem;
+  overflow: hidden;
+}
+
+/* The cards do not match the expansions */
+.scan-warning {
+  background-color: #ffe08a;
+  border: 2px solid #ff9800;
+  border-radius: 0.3rem;
+  padding: 0.4rem;
+  font-weight: bold;
+}
+
+.scan-warning button {
+  width: 100%;
+  margin-top: 0.4rem;
+}
+
+.scan-warning .scan-ignore {
+  padding: 0.15rem;
+  font-size: 0.8rem;
+  color: #495057;
+}
+
+.scan-warning .scan-ignore:hover {
+  color: white;
+}
+
+/* Logo and switches of The Cursed Hoard. On a wide screen they are next to each other */
+#cursed-hoard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+  width: fit-content;
+  margin-bottom: 0.6rem;
+  padding: 0.4rem;
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+#cursed-hoard img {
+  max-width: 100%;
+  object-fit: contain; /* smaller on narrow phones, but not distorted */
+}
+
+/* The same distances as between the switches below the cards */
+#cursed-hoard .custom-switch + .custom-switch {
+  margin-top: 0.4rem;
+}
+
+#settings > .custom-switch, #settings > .player-count, #language, #sound {
+  margin: 0 0.4rem 0.4rem;
+}
+
+@media (min-width: 600px) {
+  #cursed-hoard label {
+    white-space: nowrap; /* Safari would add an unnecessary line break */
+  }
+}
+
+/* Switches below the cards */
+#hand-options {
+  color: var(--army-color);
+  margin: 0 0.4rem;
+  padding: 0.6rem 0.4rem;
+  border-top: 1px solid #ccc0a8;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+#hand-options .scan-hint {
+  margin-bottom: 0.6rem;
+}
+
+#scan-switches .custom-switch {
+  text-align: left;
+  margin-bottom: 0.4rem;
+}
+
+/* Player count below the switches */
+.player-count {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.4rem;
+  text-align: left;
+}
+
+.player-count select {
+  width: auto;
+  font-size: 1rem; /* with a smaller text the iPhone zooms into the page */
+}
+
+/* Card recognition */
+#camera {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  background-color: black;
+  transform-origin: 0 0; /* see fitCamera() */
+  touch-action: none; /* no zoom while the camera is open */
+}
+
+#camera video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#camera-shutter {
+  position: absolute;
+  bottom: 1.5rem;
+  left: calc(50% - 2.25rem);
+  width: 4.5rem;
+  height: 4.5rem;
+  background-color: white;
+  border: 0.4rem solid #c3a332;
+  border-radius: 50%;
+}
+
+#camera-cancel {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 1rem;
+}
+
+#scan-loading {
+  text-align: center;
+  margin: 0.6rem;
+}
+
+#scan-loading .progress {
+  height: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+#scan-start {
+  text-align: center;
+  margin: 1.2rem 0 0.4rem;
+}
+
+#scan-start .btn-lg {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 0.4rem;
+}
+
+#scan-header {
+  margin-right: 0.4rem;
+  padding: 0.2rem 0.5rem;
+  line-height: 1;
+}
+
+#scan-result {
+  background-color: #fffafa;
+  color: var(--army-color);
+  border-left: solid #c3a332 var(--header-border);
+  margin: 0.4rem;
+  padding: 0.5rem;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere; /* long words on small phones */
+}
+
+#scan-result > * {
+  margin-bottom: 0.3rem;
+}
+
+#scan-result .scan-title {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+#scan-result canvas {
+  width: 100%;
+  margin-top: 0.3rem;
+}
+
+.scan-add {
+  overflow-wrap: anywhere;
+}
+
+#scan-result .scan-add {
+  display: block;
+  width: 100%;
+  margin: 0.4rem 0;
+}
+
+#discard .scan-add {
+  display: block;
+  width: calc(100% - 0.8rem);
+  margin: 0.4rem;
+}
+
+.scan-details {
+  font-size: 0.75rem;
+}
+
+.scan-model {
+  font-weight: bold;
+  margin-top: 0.4rem;
+}
+
+.scan-unsure {
+  background-color: #ffd9a0;
+}
+
+.scan-report > div {
+  font-size: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.scan-report button {
+  width: 100%;
+  white-space: normal;
+}
+
+.scan-photo {
+  margin: 0.5rem 0 0.8rem;
+}
+
+#scan-result summary {
+  cursor: pointer;
+}
+
+.scan-busy::before {
+  content: '';
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+  border: 3px solid #ccc0a8;
+  border-top-color: #6f292b;
+  border-radius: 50%;
+  animation: scan-spin 1s linear infinite;
+}
+
+@keyframes scan-spin {
+  to { transform: rotate(360deg); }
+}
+
+.unsure {
+  outline: 3px solid #ff9800;
+}
+
+.unsure-mark {
+  display: inline-block;
+  min-width: 1.3rem;
+  text-align: center;
+  color: black;
+  background-color: #ff9800;
+  border-radius: 0.25rem;
+}

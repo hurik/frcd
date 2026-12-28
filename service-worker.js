@@ -1,8 +1,9 @@
+importScripts('scan/offline.js');
 var APP_PREFIX = 'fantasy-realms-';
 var VERSION = '1.0.46';
 var CACHE_NAME = APP_PREFIX + VERSION;
 var URLS = [
-  '/',
+  './',
   'index.html',
   'manifest.json',
   'favicon.ico',
@@ -86,7 +87,7 @@ self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
       console.log('installing cache: ' + CACHE_NAME)
-      return cache.addAll(URLS);
+      return cache.addAll(URLS.map(url => new Request(url, { cache: 'reload' }))); // the browser may only have parts of the sounds
     })
   );
 });
