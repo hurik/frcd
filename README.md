@@ -29,8 +29,8 @@ The ZIP file contains the photos and `report.txt` with the recognized cards, the
 does not upload it, but everybody can see the files of an issue.
 
 ## Deluxe Edition
-The app recognizes the original cards, The Cursed Hoard and the Deluxe Edition. Three cards have other rules in the Deluxe
-Edition. The app uses them while the switch "Deluxe Edition" is on:
+The app recognizes the original cards, The Cursed Hoard and the Deluxe Edition. Three cards have different rules in the
+Deluxe Edition. The app uses them while the switch "Deluxe Edition" is on:
 
 | Card | Original cards | Deluxe Edition |
 |---|---|---|
@@ -39,7 +39,7 @@ Edition. The app uses them while the switch "Deluxe Edition" is on:
 | Rangers | clear the word Army from all penalties | but not from the penalty of the War Dirigible |
 
 ## Structure
-Everything of the card recognition is in the folder `scan/`:
+Everything for the card recognition is in the folder `scan/`:
 
 | File | Content |
 |---|---|
@@ -51,23 +51,23 @@ Everything of the card recognition is in the folder `scan/`:
 | `zip.js` | creates the ZIP file of the report |
 | `scan.css` | design |
 | `offline.js` | offline use and several processor cores, this is why the page is loaded twice on the very first visit |
-| `model/` | trained model and the list of the card ids |
+| `model/` | trained model |
 | `vendor/` | ONNX Runtime Web (MIT) |
 
 Changes to the original app:
 - `index.html`: loads `scan/scan.js`, relative path of the service worker
-- `service-worker.js`: loads `scan/offline.js`, relative path of the start page, does not use partly
+- `service-worker.js`: new `VERSION`, loads `scan/offline.js`, relative path of the start page, does not use partly
   loaded sounds of the browser cache (otherwise the installation fails on GitHub Pages)
 - new: `README.md`
 
+After a change of an original file or of `scan/offline.js`, `VERSION` in `service-worker.js` has to be increased.
+Otherwise returning visitors still get the old file.
+
 ## Model
 The model is a YOLO26 nano with oriented bounding boxes. It was trained only with synthetic photos of the cards. The
-scripts and a guide are in an own project: https://github.com/hurik/frcd-training
+scripts and a guide are in a separate project: https://github.com/hurik/frcd-training
 
-To use a new model, replace both files in `scan/model/`. They always belong together:
-
-- `cards.onnx`: the model, the app reads the image size from it
-- `cards.json`: ids of the cards in the order of the model
+To use a new model, replace `scan/model/cards.onnx`. The app reads the image size and the ids of the cards from it.
 
 The name of the model is created automatically from the image size and the day of the export, for example `1024-20261227`.
 It is shown in the details below a photo and in the report, so it is clear which model was used.

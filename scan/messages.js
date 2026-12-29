@@ -11,7 +11,7 @@ const messages = {
     'ready': '✓ The card recognition is ready, also offline.',
     'not-loaded': 'The card recognition is not loaded yet. Please open the app once with an internet connection.',
     'running': 'Searching for cards ... (the first time takes a bit longer)',
-    'found': '{0} cards added',
+    'found': 'Cards added: {0}',
     'known': 'All recognized cards are already there.',
     'no-camera': 'No access to the camera. Allow it in the settings of the browser or choose a picture.',
     'none': 'No cards recognized. Try to get closer, avoid reflections and hold the phone still.',
@@ -39,6 +39,7 @@ const messages = {
     'model': 'Model {0}',
     'or': '(or {0}?)',
     'error': 'The recognition failed. Please check your internet connection and try again.',
+    'unreadable': 'Your browser cannot open this picture. Please choose a JPG or PNG picture.',
     'outsiders': ', <span class="outsider">Outsiders</span>',
     'except-dirigible': ' (except War Dirigible)'
   },
@@ -51,7 +52,7 @@ const messages = {
     'ready': '✓ Die Kartenerkennung ist bereit, auch offline.',
     'not-loaded': 'Die Kartenerkennung ist noch nicht geladen. Bitte öffne die App einmal mit Internetverbindung.',
     'running': 'Karten werden gesucht ... (beim ersten Mal dauert es etwas länger)',
-    'found': '{0} Karten hinzugefügt',
+    'found': 'Karten hinzugefügt: {0}',
     'known': 'Alle erkannten Karten sind schon da.',
     'no-camera': 'Kein Zugriff auf die Kamera. Erlaube ihn in den Einstellungen des Browsers oder wähle ein Bild aus.',
     'none': 'Keine Karten erkannt. Geh näher ran, vermeide Spiegelungen und halte das Handy ruhig.',
@@ -79,6 +80,7 @@ const messages = {
     'model': 'Modell {0}',
     'or': '(oder {0}?)',
     'error': 'Die Erkennung hat nicht geklappt. Bitte prüfe deine Internetverbindung und versuche es noch einmal.',
+    'unreadable': 'Dein Browser kann dieses Bild nicht öffnen. Bitte wähle ein Bild im Format JPG oder PNG.',
     'outsiders': ', <span class="outsider">Outsider</span>',
     'except-dirigible': ' (außer Kampfzeppelin)'
   },
@@ -119,6 +121,7 @@ const messages = {
     'model': 'Modelo {0}',
     'or': '(¿o {0}?)',
     'error': 'El reconocimiento ha fallado. Comprueba tu conexión a Internet e inténtalo de nuevo.',
+    'unreadable': 'Tu navegador no puede abrir esta imagen. Elige una imagen en formato JPG o PNG.',
     'outsiders': ', <span class="outsider">Visitante</span>',
     'except-dirigible': ' (excepto Dirigible de Guerra)'
   },
@@ -159,6 +162,7 @@ const messages = {
     'model': 'Modèle {0}',
     'or': '(ou {0} ?)',
     'error': 'La reconnaissance a échoué. Vérifiez votre connexion Internet et réessayez.',
+    'unreadable': 'Votre navigateur ne peut pas ouvrir cette image. Choisissez une image au format JPG ou PNG.',
     'outsiders': ', les <span class="outsider">Extérieurs</span>',
     'except-dirigible': ' (sauf le Dirigeable)'
   },
@@ -199,6 +203,7 @@ const messages = {
     'model': 'Modello {0}',
     'or': '(o {0}?)',
     'error': 'Il riconoscimento non è riuscito. Controlla la connessione a Internet e riprova.',
+    'unreadable': 'Il tuo browser non riesce ad aprire questa immagine. Scegli un\'immagine in formato JPG o PNG.',
     'outsiders': ', <span class="outsider">ESTRANEO</span>',
     'except-dirigible': ' (tranne Dirigibile da Guerra)'
   },
@@ -239,6 +244,7 @@ const messages = {
     'model': 'Model {0}',
     'or': '(lub {0}?)',
     'error': 'Rozpoznawanie nie powiodło się. Sprawdź połączenie z Internetem i spróbuj ponownie.',
+    'unreadable': 'Twoja przeglądarka nie może otworzyć tego obrazu. Wybierz obraz w formacie JPG lub PNG.',
     'outsiders': ', <span class="outsider">Obcego</span>',
     'except-dirigible': ' (z wyjątkiem Sterowca wojennego)'
   },
@@ -279,6 +285,7 @@ const messages = {
     'model': 'Modelo {0}',
     'or': '(ou {0}?)',
     'error': 'O reconhecimento falhou. Verifique sua conexão com a Internet e tente novamente.',
+    'unreadable': 'Seu navegador não consegue abrir esta imagem. Escolha uma imagem no formato JPG ou PNG.',
     'outsiders': ', <span class="outsider">Exteriores</span>',
     'except-dirigible': ' (exceto Dirigível de Guerra)'
   },
@@ -319,6 +326,7 @@ const messages = {
     'model': 'Модель {0}',
     'or': '(або {0}?)',
     'error': 'Не вдалося розпізнати карти. Перевірте з’єднання з Інтернетом і спробуйте ще раз.',
+    'unreadable': 'Ваш браузер не може відкрити це зображення. Виберіть зображення у форматі JPG або PNG.',
     'outsiders': ', <span class="outsider">Чужинців</span>',
     'except-dirigible': ' (крім «Вітроплава»)'
   },
@@ -359,6 +367,7 @@ const messages = {
     'model': 'Model {0}',
     'or': '(nebo {0}?)',
     'error': 'Rozpoznání se nezdařilo. Zkontrolujte připojení k internetu a zkuste to znovu.',
+    'unreadable': 'Váš prohlížeč nedokáže tento obrázek otevřít. Vyberte obrázek ve formátu JPG nebo PNG.',
     'outsiders': ', <span class="outsider">Cizinců</span>',
     'except-dirigible': ' (kromě Bojové vzducholodi)'
   },
@@ -399,6 +408,7 @@ const messages = {
     'model': '모델 {0}',
     'or': '(또는 {0}?)',
     'error': '인식에 실패했습니다. 인터넷 연결을 확인하고 다시 시도하세요.',
+    'unreadable': '브라우저에서 이 이미지를 열 수 없습니다. JPG 또는 PNG 형식의 이미지를 선택하세요.',
     'outsiders': ', <span class="outsider">이방인</span>',
     'except-dirigible': ' (전투 비행선 예외)'
   },
@@ -439,6 +449,7 @@ const messages = {
     'model': 'Модель {0}',
     'or': '(или {0}?)',
     'error': 'Не удалось распознать карты. Проверьте подключение к Интернету и попробуйте ещё раз.',
+    'unreadable': 'Ваш браузер не может открыть это изображение. Выберите изображение в формате JPG или PNG.',
     'outsiders': ', <span class="outsider">Чужеземцев</span>',
     'except-dirigible': ' (исключая «Боевой Дирижабль»)'
   },
@@ -479,6 +490,7 @@ const messages = {
     'model': '模型 {0}',
     'or': '（或 {0}？）',
     'error': '识别失败。请检查网络连接后重试。',
+    'unreadable': '浏览器无法打开这张图片。请选择 JPG 或 PNG 格式的图片。',
     'outsiders': '、<span class="outsider">局外人</span>',
     'except-dirigible': '（飞艇除外）'
   },
@@ -519,6 +531,7 @@ const messages = {
     'model': '模型 {0}',
     'or': '（或 {0}？）',
     'error': '辨識失敗。請檢查網路連線後再試一次。',
+    'unreadable': '瀏覽器無法開啟這張圖片。請選擇 JPG 或 PNG 格式的圖片。',
     'outsiders': '、<span class="outsider">局外人</span>',
     'except-dirigible': '（飛艇除外）'
   }

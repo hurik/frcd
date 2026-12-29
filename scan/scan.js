@@ -397,6 +397,7 @@ async function openCamera() {
     const stream = await navigator.mediaDevices.getUserMedia({
       video: { facingMode: 'environment', width: { ideal: 2560 }, height: { ideal: 1440 } }
     });
+    closeCamera(); // after a double tap there already is another stream
     $('#camera video')[0].srcObject = stream;
     $('#camera').show();
     fitCamera();
@@ -459,7 +460,8 @@ async function scanPhoto(file) {
     addFoundCards(result, original);
   } catch (error) {
     console.error(error);
-    $('#scan-result').html($('<div>').text(message('error')));
+    const isUnreadable = error.name === 'InvalidStateError'; // the browser can not open it, like HEIC in Chrome
+    $('#scan-result').html($('<div>').text(message(isUnreadable ? 'unreadable' : 'error')));
   } finally {
     buttons.prop('disabled', false);
   }

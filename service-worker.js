@@ -1,6 +1,6 @@
-importScripts('scan/offline.js');
 var APP_PREFIX = 'fantasy-realms-';
-var VERSION = '1.0.46';
+var VERSION = '1.0.47';
+importScripts('scan/offline.js?' + VERSION); // with the version, because the browser may still have an old file
 var CACHE_NAME = APP_PREFIX + VERSION;
 var URLS = [
   './',

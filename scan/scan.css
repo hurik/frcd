@@ -172,6 +172,7 @@ header > a img {
 #scan-loading {
   text-align: center;
   margin: 0.6rem;
+  overflow-wrap: anywhere; /* long words on small phones */
 }
 
 #scan-loading .progress {

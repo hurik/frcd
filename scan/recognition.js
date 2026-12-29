@@ -33,7 +33,9 @@ let loadedModel; // promise of the loaded model
 // showProgress: is called with the percentage
 export function loadModel(showProgress = () => {}) {
   if (!loadedModel) {
-    loadedModel = loadFiles(showProgress);
+    // Firefox stops the service worker one minute after its last event, but a slow download takes longer
+    const keepAlive = setInterval(() => navigator.serviceWorker?.controller?.postMessage('loading'), 20000);
+    loadedModel = loadFiles(showProgress).finally(() => clearInterval(keepAlive));
     loadedModel.catch(function () { loadedModel = undefined; }); // try again with the next photo
   }
   return loadedModel;
@@ -61,47 +63,48 @@ async function loadFiles(showProgress) {
       showProgress(Math.min(99, Math.floor(100 * loadedSize / DOWNLOAD_SIZE)));
     }
   };
-  const [names, model, runtime] = await Promise.all([
-    fetchOk(fileUrl('model/cards.json')).then(response => response.json()),
-    download(MODEL),
-    download(RUNTIME)
-  ]);
+  const [model, runtime] = await Promise.all([MODEL, RUNTIME].map(download));
   ort.env.wasm.wasmBinary = runtime; // otherwise it is downloaded again
-  const exportDate = findExportDate(model); // before the model is handed over
+  const { names, exportDate } = readInformation(model); // before the model is handed over
   const session = await ort.InferenceSession.create(model);
   const size = session.inputMetadata[0].shape[2];
   return { names: names, session: session, size: size, modelName: [size, exportDate].filter(Boolean).join('-') };
 }
 
-// Day when the model was exported, like 20261231. It is part of the information at the end of the file
-function findExportDate(model) {
+// Ids of the cards ({0: 'CH01', 1: 'CH01D', ...}) and day of the export (2026-12-31), they are at the end of the file
+function readInformation(model) {
   const information = new TextDecoder('latin1').decode(model.slice(-20000));
+  const names = [...information.matchAll(/\d+: '(\w+)'/g)].map(match => match[1]);
   const date = information.match(/date\x12.(\d{4})-(\d\d)-(\d\d)T/);
-  return date ? date.slice(1).join('') : '';
+  return { names: names, exportDate: date ? date.slice(1).join('') : '' };
 }
 
+// Checked when the page is opened, because the service worker may already be running when the model is loaded
+const isFirstVisit = navigator.serviceWorker && !navigator.serviceWorker.controller;
+
 async function loadRuntime() {
-  if (navigator.serviceWorker) {
-    // The service worker saves the model for offline use, so give it some time to start on the first visit
-    const isFirstVisit = !navigator.serviceWorker.controller;
+  if (isFirstVisit) {
+    // The service worker saves the model for offline use, so give it some time to start
     await new Promise(function (resolve) {
       navigator.serviceWorker.addEventListener('controllerchange', resolve);
-      setTimeout(resolve, isFirstVisit ? 3000 : 0);
+      setTimeout(resolve, navigator.serviceWorker.controller ? 0 : 10000);
     });
     const hasTapped = navigator.userActivation?.hasBeenActive; // maybe on the camera, a reload would lose this photo
-    if (isFirstVisit && !hasTapped && navigator.serviceWorker.controller && !window.crossOriginIsolated) {
+    if (!hasTapped && navigator.serviceWorker.controller && !window.crossOriginIsolated) {
       location.reload(); // now the service worker adds the headers for several processor cores
       await new Promise(() => {});
     }
   }
+  const [runtimeUrl, moduleUrl] =
+    await Promise.all(['vendor/ort.wasm.min.js', 'vendor/ort-wasm-simd-threaded.mjs'].map(createBlobUrl));
   await new Promise(function (resolve, reject) {
     const script = document.createElement('script');
-    script.src = fileUrl('vendor/ort.wasm.min.js');
+    script.src = runtimeUrl;
     script.onload = resolve;
     script.onerror = reject;
     document.head.appendChild(script);
   });
-  ort.env.wasm.wasmPaths = fileUrl('vendor/');
+  ort.env.wasm.wasmPaths = { mjs: moduleUrl };
   ort.env.wasm.proxy = true; // calculate in the background, so the page does not freeze
   ort.env.wasm.numThreads = THREADS;
 }
@@ -109,6 +112,13 @@ async function loadRuntime() {
 // Address of a file in the folder of this script
 function fileUrl(name) {
   return new URL(name, import.meta.url).href;
+}
+
+// The runtime starts background processes from its own files. With a normal address, Safari can block them while a new
+// version of the service worker takes over, and the recognition would never finish
+async function createBlobUrl(name) {
+  const response = await fetchOk(fileUrl(name));
+  return URL.createObjectURL(await response.blob());
 }
 
 async function fetchOk(url) {
@@ -153,7 +163,7 @@ async function findCards(canvas, { names, session, size }) {
   // Output: one column for each candidate with x, y, width, height, the score of every card and the angle
   const [, rows, columns] = output.dims;
   if (rows !== names.length + 5) {
-    throw new Error('cards.json does not match the model');
+    throw new Error('The model does not contain the ids of the cards');
   }
   const value = (row, column) => output.data[row * columns + column];
   const candidates = [];
