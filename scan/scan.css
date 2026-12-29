@@ -191,10 +191,19 @@ header > a img {
   padding: 0.8rem 0.4rem;
 }
 
+#scan-header, #clear {
+  height: 2.4rem;
+  padding: 0 0.75rem;
+}
+
 #scan-header {
   margin-right: 0.4rem;
-  padding: 0.2rem 0.5rem;
-  line-height: 1;
+  padding: 0 0.5rem;
+}
+
+#scan-header svg:first-child {
+  width: 1.2rem;
+  margin-right: 0.3rem;
 }
 
 #scan-result {

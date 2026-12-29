@@ -36,16 +36,16 @@ const CAMERA_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" fill="curre
   <path d="M9 3 7.2
   5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3
   5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>`;
-// Camera inside of a circular arrow: starts a new hand
-const NEW_HAND_ICON = `<svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor" aria-hidden="true">
-  <path d="M27.5 10.5A13 13 0 1 0 29 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M30.5 4.5v8h-8z"/>
-  <g transform="translate(7.6 7.6) scale(0.7)">${CAMERA_ICON}</g></svg>`;
+// For both buttons in the header. The character ↻ of the app looks different on every device
+const RESET_ICON = `<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+  <path d="M13.2 9A5.2 5.2 0 1 1 8 3.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M7.8.6v6.4l3.9-3.2z"/></svg>`;
 
 function addToPage() {
   $('<link rel="stylesheet">').attr('href', new URL('scan.css', import.meta.url).href).appendTo('head');
 
-  $('#clear').before(`<button id="scan-header" type="button" class="btn btn-primary scan-button">${NEW_HAND_ICON}</button>`);
+  $('#clear').html(RESET_ICON).before(`
+    <button id="scan-header" type="button" class="btn btn-primary scan-button">${CAMERA_ICON}${RESET_ICON}</button>`);
   $('#settings').append(`
     <div id="scan-start">
       <button type="button" class="btn btn-primary btn-lg scan-button">${CAMERA_ICON} <span class="scan-label"></span></button>
